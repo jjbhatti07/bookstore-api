@@ -64,18 +64,19 @@ exports.createBook = async (req, res) => {
 // Update book
 exports.updateBook = async (req, res) => {
   try {
+    console.log('UPDATE BOOK HIT', req.params.id, req.body);
     const book = await Book.findById(req.params.id);
     if (!book) return res.status(404).json({ success: false, message: 'Book not found' });
 
     // Validate price if provided
-    if (req.body.price && req.body.price < 0) {
+    if (req.body.price !== undefined && req.body.price < 0) {
       return res.status(400).json({ success: false, message: 'Price cannot be negative' });
     }
 
     const updatedBook = await Book.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { new: true, runValidators: false }
     );
 
     res.json({ success: true, data: updatedBook });

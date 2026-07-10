@@ -1,45 +1,62 @@
 # Bookstore REST API
 
-A simple RESTful API for managing a bookstore built with Node.js, Express.js, and MongoDB.
+A RESTful API for managing a bookstore built with Node.js, Express.js, and MongoDB Atlas.
 
 ## Tech Stack
 - Node.js
-- Express.js
+- Express.js 4
 - MongoDB Atlas
 - Mongoose
+- express-validator
 
 ## Project Structure
 ```
 bookstore-api/
 ├── app.js
-├── seeder.js
 ├── routes/
-│   └── books.js
+│   ├── books.js
+│   └── users.js
 ├── models/
-│   └── Book.js
+│   ├── Book.js
+│   └── User.js
 ├── controllers/
-│   └── bookController.js
-├── .env
-└── .gitignore
+│   ├── bookController.js
+│   └── userController.js
+├── validators/
+│   └── bookValidator.js
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ## How to Run Locally
 
-1. Clone the repository
+1. Clone the repository:
+```bash
+git clone https://github.com/jjbhatti07/bookstore-api.git
+cd bookstore-api
+```
+
 2. Install dependencies:
 ```bash
 npm install
 ```
-3. Create `.env` file and add:
+
+3. Create `.env` file:
 ```
 MONGO_URI=your_mongodb_connection_string
 ```
+
 4. Run the server:
 ```bash
 npm run dev
 ```
 
+Server runs on `http://localhost:5000`
+
 ## API Endpoints
+
+### Books
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -48,6 +65,17 @@ npm run dev
 | POST | /books | Add new book |
 | PUT | /books/:id | Update a book |
 | DELETE | /books/:id | Delete a book |
+
+### Users (Bonus)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /users | Get all users |
+| GET | /users/:id | Get single user with wishlist |
+| POST | /users | Create new user |
+| PUT | /users/:id/wishlist/:bookId | Add book to wishlist |
+| DELETE | /users/:id/wishlist/:bookId | Remove book from wishlist |
+| DELETE | /users/:id | Delete user |
 
 ## Sample Request (POST /books)
 ```json
@@ -94,6 +122,20 @@ Pagination:
 GET /books?page=1&limit=5
 ```
 
+## Validation Rules
+- All fields required for POST (title, author, price, isbn, publishedDate)
+- Price cannot be negative
+- ISBN must be unique
+- Date format: YYYY-MM-DD
+
+## Bonus Features
+- Search by title and author
+- Pagination
+- Input validation using express-validator
+- User model with wishlist functionality
+- Duplicate ISBN check
+
 ## Author
-Junaid Abbas
-DevelopersHub Backend Development Internship - Phase 2
+**Junaid Abbas**  
+DevelopersHub Backend Development Internship - Phase 2  
+Deadline: 21st July 2026

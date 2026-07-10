@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { bookValidationRules, validate } = require('../validators/bookValidator');
 const {
   getAllBooks,
   getBook,
@@ -10,8 +11,11 @@ const {
 
 router.get('/', getAllBooks);
 router.get('/:id', getBook);
-router.post('/', createBook);
-router.put('/:id', updateBook);
+router.post('/', bookValidationRules(), validate, createBook);
+router.put('/:id', (req, res, next) => {
+  console.log('PUT ROUTE HIT', req.params.id);
+  next();
+}, updateBook);
 router.delete('/:id', deleteBook);
 
 module.exports = router;

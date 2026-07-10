@@ -2,7 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 dotenv.config({ path: './.env' });
-process.env.MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://admin:JJsecurity2026@decodelabs-project-2.aztdsmy.mongodb.net/bookstore?appName=decodelabs-project-2';
+// MONGO_URI loaded from .env file
 
 const app = express();
 

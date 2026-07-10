@@ -138,4 +138,4 @@ GET /books?page=1&limit=5
 ## Author
 **Junaid Abbas**  
 DevelopersHub Backend Development Internship - Phase 2  
-Deadline: 21st July 2026
+Deadline: 13 July 2026
